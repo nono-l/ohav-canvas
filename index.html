@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>おはVアプリ</title>
+    
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        .tabs { display: flex; border-bottom: 3px solid #007BFF; margin-bottom: 25px; gap: 5px; }
+        .tabs button { background: #fff; border: 1px solid #ddd; padding: 14px 32px; cursor: pointer; font-size: 17px; border-radius: 8px 8px 0 0; font-weight: 500; }
+        .tabs button.active { background: #007BFF; color: white; border-color: #007BFF; font-weight: bold; }
+        .tab-content { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="template_creator.jsx" type="text/babel"></script>
+    <script src="template_user.jsx" type="text/babel"></script>
+
+    <script type="text/babel">
+        const App = () => {
+            // 初期画面をユーザー利用モードに変更
+            const [activeTab, setActiveTab] = React.useState('user');
+
+            const renderTabContent = () => {
+                if (activeTab === 'creator') {
+                    return React.createElement(window.TemplateCreator);
+                } else {
+                    return React.createElement(window.TemplateUser);
+                }
+            };
+
+            return React.createElement('div', { style: { maxWidth: '1200px', margin: '0 auto', padding: '20px' } },
+                React.createElement('h1', { style: { textAlign: 'center', marginBottom: '10px' } }, '宇宙一雑な おはVアプリ'),
+                
+                React.createElement('div', { className: 'tabs' },
+                    React.createElement('button', {
+                        className: activeTab === 'creator' ? 'active' : '',
+                        onClick: () => setActiveTab('creator')
+                    }, 'テンプレート作成'),
+                    
+                    React.createElement('button', {
+                        className: activeTab === 'user' ? 'active' : '',
+                        onClick: () => setActiveTab('user')
+                    }, 'ユーザー利用')
+                ),
+                
+                React.createElement('div', { className: 'tab-content' },
+                    renderTabContent()
+                )
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(App));
+    </script>
+</body>
+</html>
